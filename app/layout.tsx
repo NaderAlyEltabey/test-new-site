@@ -10,9 +10,19 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'Hadaf Pro Academy - Premium Professional Development',
+  description: 'Transform your skills and career with expert-led online courses in business, technology, and professional development.',
   generator: 'v0.app',
+  keywords: 'online courses, professional development, e-learning, business training, skill development',
+  authors: [{ name: 'Hadaf Pro Academy' }],
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://hadafpro.academy',
+    title: 'Hadaf Pro Academy - Premium Professional Development',
+    description: 'Transform your skills and career with expert-led online courses',
+    siteName: 'Hadaf Pro Academy',
+  },
   icons: {
     icon: [
       {
