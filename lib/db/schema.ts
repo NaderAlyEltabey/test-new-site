@@ -78,7 +78,7 @@ export const verification = pgTable('verification', {
 //     .notNull()
 //     .references(() => user.id, { onDelete: "cascade" }),
 
-// --- Hadaf Academy Tables ---
+// --- Hadaf Pro Academy Football Training Tables ---
 
 export const courses = pgTable('courses', {
   id: serial('id').primaryKey(),
@@ -90,8 +90,8 @@ export const courses = pgTable('courses', {
   price: decimal('price', { precision: 10, scale: 2 }).notNull(),
   instructorId: text('instructorId').notNull(),
   status: varchar('status', { length: 50 }).notNull().default('draft'), // draft, published, archived
-  category: varchar('category', { length: 100 }),
-  level: varchar('level', { length: 50 }), // beginner, intermediate, advanced
+  category: varchar('category', { length: 100 }), // Attacking, Defending, Midfield, Goalkeeping, Fitness, Tactics
+  level: varchar('level', { length: 50 }), // Beginner, Intermediate, Advanced, Professional
   rating: decimal('rating', { precision: 3, scale: 1 }).default('0'),
   studentCount: integer('studentCount').default(0),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -114,9 +114,9 @@ export const lessons = pgTable('lessons', {
   courseId: integer('courseId').notNull(),
   title: text('title').notNull(),
   description: text('description'),
-  videoUrl: text('videoUrl'),
+  videoUrl: text('videoUrl'), // Training demonstration or coaching video
   duration: integer('duration'), // in seconds
-  content: text('content'),
+  content: text('content'), // Training notes and instructions
   order: integer('order').notNull(),
   isPreview: boolean('isPreview').default(false),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -129,7 +129,7 @@ export const courseMaterials = pgTable('course_materials', {
   courseId: integer('courseId').notNull(),
   title: text('title').notNull(),
   fileUrl: text('fileUrl').notNull(),
-  fileType: varchar('fileType', { length: 50 }), // pdf, video, document, etc
+  fileType: varchar('fileType', { length: 50 }), // pdf, video, drills, tactics, etc
   fileSize: integer('fileSize'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
@@ -138,8 +138,8 @@ export const studentEnrollments = pgTable('student_enrollments', {
   id: serial('id').primaryKey(),
   userId: text('userId').notNull(),
   courseId: integer('courseId').notNull(),
-  status: varchar('status', { length: 50 }).notNull().default('active'), // active, completed, dropped
-  progress: integer('progress').default(0), // percentage
+  status: varchar('status', { length: 50 }).notNull().default('active'), // active, completed, paused
+  progress: integer('progress').default(0), // percentage of training completed
   enrolledAt: timestamp('enrolledAt').notNull().defaultNow(),
   completedAt: timestamp('completedAt'),
   lastAccessedAt: timestamp('lastAccessedAt'),
@@ -155,7 +155,7 @@ export const studentProgress = pgTable('student_progress', {
   completed: boolean('completed').default(false),
   watched: boolean('watched').default(false),
   watchedDuration: integer('watchedDuration').default(0), // in seconds
-  quizScore: integer('quizScore'),
+  quizScore: integer('quizScore'), // performance assessment score
   completedAt: timestamp('completedAt'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
@@ -164,11 +164,11 @@ export const studentProgress = pgTable('student_progress', {
 export const instructorProfiles = pgTable('instructor_profiles', {
   id: serial('id').primaryKey(),
   userId: text('userId').notNull().unique(),
-  bio: text('bio'),
-  expertise: text('expertise'), // JSON array of expertise areas
-  avatar: text('avatar'),
-  socialLinks: json('socialLinks'),
-  verified: boolean('verified').default(false),
+  bio: text('bio'), // Coach biography and experience
+  expertise: text('expertise'), // Specialization areas (Striking, Defense, etc)
+  avatar: text('avatar'), // Coach photo
+  socialLinks: json('socialLinks'), // Coach social media profiles
+  verified: boolean('verified').default(false), // Verified coach badge
   totalStudents: integer('totalStudents').default(0),
   totalEarnings: decimal('totalEarnings', { precision: 15, scale: 2 }).default('0'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
@@ -181,7 +181,7 @@ export const certificates = pgTable('certificates', {
   courseId: integer('courseId').notNull(),
   certificateNumber: varchar('certificateNumber', { length: 100 }).notNull().unique(),
   issuedAt: timestamp('issuedAt').notNull().defaultNow(),
-  expiresAt: timestamp('expiresAt'),
+  expiresAt: timestamp('expiresAt'), // Certificate validity period
   downloadUrl: text('downloadUrl'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
@@ -190,7 +190,7 @@ export const courseReviews = pgTable('course_reviews', {
   id: serial('id').primaryKey(),
   userId: text('userId').notNull(),
   courseId: integer('courseId').notNull(),
-  rating: integer('rating').notNull(), // 1-5
+  rating: integer('rating').notNull(), // 1-5 stars
   title: text('title'),
   comment: text('comment'),
   helpful: integer('helpful').default(0),
@@ -214,6 +214,6 @@ export const payments = pgTable('payments', {
 export const wishlist = pgTable('wishlist', {
   id: serial('id').primaryKey(),
   userId: text('userId').notNull(),
-  courseId: integer('courseId').notNull(),
+  courseId: integer('courseId').notNull(), // Training program wishlist
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
