@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Star, Search } from 'lucide-react'
 import { useState } from 'react'
+import { Navbar } from '@/components/navbar'
 
 export default function TrainingPage() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -83,35 +84,18 @@ export default function TrainingPage() {
   )
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 w-full border-b border-yellow-300 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <Link href="/" className="text-lg font-bold text-[#001a4d]">
-              ⚽ Hadaf Pro Academy
-            </Link>
-            <div className="flex items-center gap-3">
-              <Link href="/sign-in">
-                <Button variant="outline" size="sm" className="border-[#001a4d] text-[#001a4d]">
-                  Sign In
-                </Button>
-              </Link>
-              <Link href="/sign-up">
-                <Button size="sm" className="bg-[#001a4d] hover:bg-[#0a2654]">Sign Up</Button>
-              </Link>
-            </div>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      
+      {/* Add padding-top to account for fixed navbar */}
+      <div className="pt-20 sm:pt-24">
+        {/* Header */}
+        <section className="border-b border-border bg-secondary py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h1 className="text-balance mb-4 text-4xl font-bold text-foreground">Training Programs</h1>
+            <p className="text-lg text-muted-foreground">Choose from our comprehensive selection of professional football training programs</p>
           </div>
-        </div>
-      </nav>
-
-      {/* Header */}
-      <section className="border-b border-yellow-300 bg-[#001a4d] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-balance mb-4 text-4xl font-bold text-white">Training Programs</h1>
-          <p className="text-lg text-yellow-100">Choose from our comprehensive selection of professional football training programs</p>
-        </div>
-      </section>
+        </section>
 
       {/* Search Section */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -180,12 +164,13 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-yellow-300 bg-[#001a4d] py-8 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-yellow-100">&copy; 2026 Hadaf Pro Academy. Elevating Football Excellence ⚽</p>
-        </div>
-      </footer>
+        {/* Footer */}
+        <footer className="border-t border-border bg-secondary py-8 text-foreground">
+          <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+            <p className="text-muted-foreground">&copy; 2026 Hadaf Pro Academy. Elevating Football Excellence ⚽</p>
+          </div>
+        </footer>
+      </div>
     </div>
   )
 }

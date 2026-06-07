@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -56,11 +57,18 @@ export function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
               <motion.div
-                className="w-10 h-10 rounded-full bg-gradient-to-br from-[#d4af37] to-[#f4c430] flex items-center justify-center font-bold text-[#061536]"
-                whileHover={{ scale: 1.1 }}
+                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                className="relative"
               >
-                H
+                <Image
+                  src="/hadaf-logo.png"
+                  alt="Hadaf Pro Academy Logo"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 object-contain"
+                  priority
+                />
               </motion.div>
               <span className="gold-text text-lg font-bold hidden sm:inline">
                 HADAF
