@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Star, Users, Trophy, Award, Play } from 'lucide-react'
+import { ArrowRight, Star, Users, Trophy, Award, Play, Zap } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { Navbar } from '@/components/navbar'
 
 export default function HomePage() {
   const containerVariants = {
@@ -36,46 +37,7 @@ export default function HomePage() {
       </div>
 
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 w-full border-b border-[#1a2344] bg-[#0a0e27]/95 backdrop-blur-2xl">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/hadaf-logo.png"
-                alt="Hadaf Pro Academy"
-                width={40}
-                height={40}
-                className="h-10 w-10"
-              />
-              <span className="gold-text font-heading text-xl font-bold">Hadaf Pro Academy</span>
-            </div>
-            <div className="hidden items-center gap-12 md:flex">
-              <Link href="/training" className="text-sm font-medium text-[#f5f5f5] transition-colors duration-300 hover:text-[#d4af37]">
-                Training Programs
-              </Link>
-              <Link href="/about" className="text-sm font-medium text-[#f5f5f5] transition-colors duration-300 hover:text-[#d4af37]">
-                About
-              </Link>
-              <Link href="/blog" className="text-sm font-medium text-[#f5f5f5] transition-colors duration-300 hover:text-[#d4af37]">
-                Blog
-              </Link>
-              <Link href="/contact" className="text-sm font-medium text-[#f5f5f5] transition-colors duration-300 hover:text-[#d4af37]">
-                Contact
-              </Link>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link href="/sign-in">
-                <Button variant="outline" size="sm" className="border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10 transition-all duration-300">
-                  Sign In
-                </Button>
-              </Link>
-              <Link href="/sign-up">
-                <Button size="sm" className="bg-gradient-to-r from-[#d4af37] to-[#f4e4c1] text-[#0a0e27] font-bold hover:shadow-xl hover:shadow-[#d4af37]/30 transition-all duration-300">Sign Up</Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
@@ -95,26 +57,25 @@ export default function HomePage() {
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={itemVariants} className="mb-6 inline-block">
-            <div className="glass px-6 py-3 rounded-full">
-              <span className="text-sm font-medium text-[#d4af37]">🎬 Premium Football Academy</span>
+          <motion.div variants={itemVariants} className="mb-8 inline-block">
+            <div className="glass px-6 py-3 rounded-full border border-[#d4af37]/30">
+              <span className="text-sm font-semibold text-[#d4af37]">⚽ ENGINEERED FOR EXCELLENCE</span>
             </div>
           </motion.div>
 
           <motion.h1
             variants={itemVariants}
-            className="mb-6 font-heading text-6xl sm:text-7xl font-bold leading-tight"
+            className="mb-8 font-heading text-6xl sm:text-8xl font-bold leading-tight tracking-tight"
           >
-            <span className="gold-text">Elevate Your</span>
-            <br />
-            <span className="text-[#f5f5f5]">Football Excellence</span>
+            <span className="gold-text block">FORGE THE</span>
+            <span className="text-[#f8fafc] block">FUTURE OF FOOTBALL</span>
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
-            className="mx-auto mb-10 max-w-2xl text-lg text-[#9ca3af] leading-relaxed"
+            className="mx-auto mb-12 max-w-3xl text-lg text-[#94a3b8] leading-relaxed"
           >
-            Train with elite coaches, master advanced techniques, and develop championship-winning mindset. Join the world's most demanding football academy program.
+            World-class coaching. Championship methodology. Elite player development. Transform your game at Hadaf Pro Academy.
           </motion.p>
 
           <motion.div
