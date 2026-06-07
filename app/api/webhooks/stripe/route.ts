@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { payments, studentEnrollments, courses } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
+import { eq, and } from 'drizzle-orm'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-11-20',
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder', {
+  apiVersion: '2026-05-27.dahlia',
 })
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET || ''
@@ -42,7 +42,12 @@ export async function POST(request: NextRequest) {
             const existingEnrollment = await db
               .select()
               .from(studentEnrollments)
-              .where(() => true) // Placeholder - would need proper conditions
+              .where(
+                and(
+                  eq(studentEnrollments.userId, userId),
+                  eq(studentEnrollments.courseId, courseId)
+                )
+              )
               .limit(1)
 
             // Create enrollment if it doesn't exist
@@ -61,7 +66,7 @@ export async function POST(request: NextRequest) {
               userId,
               courseId,
               stripePaymentIntentId: session.payment_intent as string,
-              amount: (session.amount_total || 0) / 100, // Convert from cents
+              amount: ((session.amount_total || 0) / 100).toFixed(2), // Convert from cents and pass as string
               currency: session.currency?.toUpperCase() || 'USD',
               status: 'succeeded',
             })
@@ -74,14 +79,21 @@ export async function POST(request: NextRequest) {
 
       case 'charge.refunded': {
         const charge = event.data.object as Stripe.Charge
+        const paymentIntentId = typeof charge.payment_intent === 'string'
+          ? charge.payment_intent
+          : charge.payment_intent?.id
 
-        // Update payment status to refunded
-        await db
-          .update(payments)
-          .set({ status: 'refunded' })
-          .where(() => true) // Placeholder - would need proper payment ID lookup
+        if (paymentIntentId) {
+          // Update payment status to refunded
+          await db
+            .update(payments)
+            .set({ status: 'refunded' })
+            .where(eq(payments.stripePaymentIntentId, paymentIntentId))
 
-        console.log(`Refund processed for charge ${charge.id}`)
+          console.log(`Refund processed for charge ${charge.id}, payment intent ${paymentIntentId}`)
+        } else {
+          console.log(`Refund processed for charge ${charge.id} but no payment intent found`)
+        }
         break
       }
 
@@ -103,11 +115,3 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Configure the route to accept raw request body
-export const config = {
-  api: {
-    bodyParser: {
-      sizeLimit: '2mb',
-    },
-  },
-}

@@ -81,8 +81,6 @@ const nextConfig = {
   compress: true,
   // Generate ETags for better caching
   generateEtags: true,
-  // Optimize bundles
-  swcMinify: true,
   // Experimental features for better performance
   experimental: {
     optimizePackageImports: ['@/components', '@/lib'],

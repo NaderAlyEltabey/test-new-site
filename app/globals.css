@@ -284,7 +284,7 @@
   }
 
   .glass-hover {
-    @apply glass transition-all duration-300 hover:bg-[#0b1f3f]/60 hover:border-[#d4af37]/50;
+    @apply backdrop-blur-2xl bg-[#0b1f3f]/40 border border-[#e5e7eb]/20 transition-all duration-300 hover:bg-[#0b1f3f]/60 hover:border-[#d4af37]/50;
   }
 
   /* Gold effects */
@@ -308,7 +308,7 @@
 
   /* Premium hover effects */
   .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-3 hover:gold-shadow;
+    @apply transition-all duration-300 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)];
   }
 
   .hover-gold-border {

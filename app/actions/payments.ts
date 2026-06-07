@@ -8,8 +8,8 @@ import { headers } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2024-11-20',
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_placeholder', {
+  apiVersion: '2026-05-27.dahlia',
 })
 
 async function getUserId() {
@@ -101,7 +101,7 @@ export async function handlePaymentSuccess(sessionId: string) {
       userId,
       courseId,
       stripePaymentIntentId: session.payment_intent as string,
-      amount: (session.amount_total || 0) / 100, // Convert from cents
+      amount: ((session.amount_total || 0) / 100).toFixed(2), // Convert from cents and pass as string
       currency: session.currency || 'USD',
       status: 'succeeded',
     })

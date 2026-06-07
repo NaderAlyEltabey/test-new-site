@@ -97,10 +97,11 @@ export function Navbar() {
             <div className="flex items-center gap-4">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
-                  asChild
+                  render={<Link href="/sign-up" />}
+                  nativeButton={false}
                   className="hidden sm:inline-flex bg-[#d4af37] text-[#061536] font-bold hover:bg-[#f4c430] shadow-lg hover:shadow-gold"
                 >
-                  <Link href="/sign-up">Join Academy</Link>
+                  Join Academy
                 </Button>
               </motion.div>
 
@@ -128,7 +129,7 @@ export function Navbar() {
           isMobileMenuOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }
         }
         transition={{ duration: 0.3 }}
-        pointerEvents={isMobileMenuOpen ? 'auto' : 'none'}
+        style={{ pointerEvents: isMobileMenuOpen ? 'auto' : 'none' }}
       >
         <motion.div
           className="p-6 space-y-4"
@@ -149,11 +150,12 @@ export function Navbar() {
           ))}
           <motion.div variants={itemVariants}>
             <Button
-              asChild
+              render={<Link href="/sign-up" />}
+              nativeButton={false}
               className="w-full bg-[#d4af37] text-[#061536] font-bold"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Link href="/sign-up">Join Academy</Link>
+              Join Academy
             </Button>
           </motion.div>
         </motion.div>

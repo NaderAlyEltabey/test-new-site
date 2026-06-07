@@ -24,7 +24,7 @@ export default function HomePage() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
+      transition: { duration: 0.8, ease: 'easeOut' as const },
     },
   }
 
@@ -40,16 +40,18 @@ export default function HomePage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <motion.div
-          className="absolute inset-0 -z-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          <div className="absolute top-20 left-1/3 w-80 h-80 bg-[#d4af37]/10 rounded-full blur-3xl animate-float opacity-40" />
-          <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-3xl opacity-30" />
-        </motion.div>
+      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-[#061536]">
+          <Image
+            src="/stadium-pitch.png"
+            alt="Hadaf Stadium"
+            fill
+            className="object-cover opacity-35"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061536] via-[#061536]/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#061536]/90 via-transparent to-[#061536]/90" />
+        </div>
 
         <motion.div
           className="mx-auto max-w-5xl text-center z-10"
@@ -227,7 +229,7 @@ export default function HomePage() {
                 players: '234',
                 rating: 4.9,
                 price: '$199',
-                icon: '⚽',
+                image: '/striker.png',
               },
               {
                 title: 'Defensive Mastery',
@@ -235,7 +237,7 @@ export default function HomePage() {
                 players: '189',
                 rating: 4.8,
                 price: '$179',
-                icon: '🛡️',
+                image: '/defender.png',
               },
               {
                 title: 'Midfield Control',
@@ -243,7 +245,7 @@ export default function HomePage() {
                 players: '267',
                 rating: 4.9,
                 price: '$189',
-                icon: '🎯',
+                image: '/midfielder.png',
               },
             ].map((program, i) => (
               <motion.div
@@ -251,11 +253,14 @@ export default function HomePage() {
                 variants={itemVariants}
                 className="group glass rounded-xl overflow-hidden hover-lift"
               >
-                <div className="relative h-48 bg-gradient-to-br from-[#1a2344] to-[#0f1632] flex items-center justify-center overflow-hidden">
-                  <div className="text-6xl group-hover:scale-110 transition-transform duration-500">
-                    {program.icon}
-                  </div>
-                  <div className="absolute inset-0 bg-[#d4af37]/0 group-hover:bg-[#d4af37]/5 transition-colors duration-300" />
+                <div className="relative h-48 bg-[#0b1f3f] overflow-hidden">
+                  <Image
+                    src={program.image}
+                    alt={program.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-[#d4af37]/0 group-hover:bg-[#d4af37]/10 transition-colors duration-300" />
                 </div>
                 <div className="p-8">
                   <h3 className="font-heading text-xl font-bold text-[#f5f5f5] mb-2 group-hover:text-[#d4af37] transition-colors duration-300">
@@ -377,7 +382,13 @@ export default function HomePage() {
         >
           <div className="glass rounded-2xl p-12 sm:p-16 text-center border-[#d4af37]/20 border relative overflow-hidden">
             <div className="absolute inset-0 -z-10">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#d4af37]/10 rounded-full blur-3xl" />
+              <Image
+                src="/stadium-pitch.png"
+                alt="CTA Background"
+                fill
+                className="object-cover opacity-15"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061536] via-[#061536]/80 to-transparent" />
             </div>
 
             <h2 className="font-heading text-5xl font-bold mb-6 text-[#f5f5f5]">
