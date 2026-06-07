@@ -11,6 +11,7 @@
   "dependencies": {
     "@ai-sdk/react": "^3.0.199",
     "@base-ui/react": "^1.5.0",
+    "@radix-ui/react-label": "^2.1.9",
     "@sanity/client": "^7.22.1",
     "@sanity/image-url": "^2.1.1",
     "@vercel/analytics": "1.6.1",
